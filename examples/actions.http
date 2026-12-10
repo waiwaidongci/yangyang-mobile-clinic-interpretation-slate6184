@@ -1,0 +1,143 @@
+@base = http://127.0.0.1:20008
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-interpreter-coverage
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "staff-17",
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 2
+    },
+    {
+      "id": "staff-22",
+      "languages": [
+        "fr"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 2
+    },
+    {
+      "id": "invalid-staff",
+      "languages": [
+        "fr"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 9
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-callback-roster
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "expected_version": 0,
+  "reason": "核对过的交班清单"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/measure-interpretation-consent
+Content-Type: application/json
+
+{
+  "stream": "operator-round",
+  "inventory_version": 1,
+  "revision": 1,
+  "observed_at": 1796846400,
+  "measurements": [
+    {
+      "event": "permission-current-request",
+      "kind": "permission",
+      "permission": "current-request",
+      "status": "granted",
+      "start_at": 1796847400,
+      "end_at": 1796851900,
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "channel": "voice"
+    },
+    {
+      "event": "permission-earlier-request",
+      "kind": "permission",
+      "permission": "earlier-request",
+      "status": "granted",
+      "start_at": 1796845400,
+      "end_at": 1796847600,
+      "languages": [
+        "fr"
+      ],
+      "channel": "voice"
+    },
+    {
+      "event": "booked-voice",
+      "kind": "callback",
+      "permission": "earlier-request",
+      "interpreter": "staff-17",
+      "start_at": 1796847000,
+      "end_at": 1796847600,
+      "channel": "voice",
+      "languages": [
+        "fr"
+      ]
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/rank-interpreter-callbacks
+Content-Type: application/json
+
+{
+  "request_id": "original-plan",
+  "stream": "operator-round",
+  "permission": "current-request",
+  "needed": [
+    "fr",
+    "ar"
+  ],
+  "channel": "voice",
+  "start_at": 1796847900,
+  "end_at": 1796849900,
+  "seconds": 600
+}

@@ -1,0 +1,45 @@
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "staff-17",
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 2
+    },
+    {
+      "id": "staff-22",
+      "languages": [
+        "fr"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 2
+    },
+    {
+      "id": "invalid-staff",
+      "languages": [
+        "fr"
+      ],
+      "channels": [
+        "voice"
+      ],
+      "from_at": 1796845400,
+      "until_at": 1796855400,
+      "rating": 8,
+      "qualification": 9
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+[
+  {
+    "action": "stage-interpreter-coverage",
+    "data": {
+      "feed": "morning-sheet",
+      "rows": [
+        {
+          "id": "staff-17",
+          "languages": [
+            "fr",
+            "ar"
+          ],
+          "channels": [
+            "voice"
+          ],
+          "from_at": 1796845400,
+          "until_at": 1796855400,
+          "rating": 8,
+          "qualification": 2
+        },
+        {
+          "id": "staff-22",
+          "languages": [
+            "fr"
+          ],
+          "channels": [
+            "voice"
+          ],
+          "from_at": 1796845400,
+          "until_at": 1796855400,
+          "rating": 8,
+          "qualification": 2
+        },
+        {
+          "id": "invalid-staff",
+          "languages": [
+            "fr"
+          ],
+          "channels": [
+            "voice"
+          ],
+          "from_at": 1796845400,
+          "until_at": 1796855400,
+          "rating": 8,
+          "qualification": 9
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-callback-roster",
+    "data": {
+      "feed": "morning-sheet",
+      "expected_version": 0,
+      "reason": "核对过的交班清单"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "measure-interpretation-consent",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 1,
+      "observed_at": 1796846400,
+      "measurements": [
+        {
+          "event": "permission-current-request",
+          "kind": "permission",
+          "permission": "current-request",
+          "status": "granted",
+          "start_at": 1796847400,
+          "end_at": 1796851900,
+          "languages": [
+            "ar",
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "permission-earlier-request",
+          "kind": "permission",
+          "permission": "earlier-request",
+          "status": "granted",
+          "start_at": 1796845400,
+          "end_at": 1796847600,
+          "languages": [
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "booked-voice",
+          "kind": "callback",
+          "permission": "earlier-request",
+          "interpreter": "staff-17",
+          "start_at": 1796847000,
+          "end_at": 1796847600,
+          "channel": "voice",
+          "languages": [
+            "fr"
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "incident_count": 0
+    }
+  },
+  {
+    "action": "rank-interpreter-callbacks",
+    "data": {
+      "request_id": "original-plan",
+      "stream": "operator-round",
+      "permission": "current-request",
+      "needed": [
+        "fr",
+        "ar"
+      ],
+      "channel": "voice",
+      "start_at": 1796847900,
+      "end_at": 1796849900,
+      "seconds": 600
+    },
+    "expect": {
+      "status": "ready",
+      "revision": 1
+    }
+  },
+  {
+    "action": "measure-interpretation-consent",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 2,
+      "observed_at": 1796846420,
+      "measurements": [
+        {
+          "event": "permission-current-request",
+          "kind": "permission",
+          "permission": "current-request",
+          "status": "granted",
+          "start_at": 1796847400,
+          "end_at": 1796851900,
+          "languages": [
+            "ar",
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "permission-earlier-request",
+          "kind": "permission",
+          "permission": "earlier-request",
+          "status": "granted",
+          "start_at": 1796845400,
+          "end_at": 1796847600,
+          "languages": [
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "booked-voice",
+          "kind": "callback",
+          "permission": "earlier-request",
+          "interpreter": "staff-17",
+          "start_at": 1796847000,
+          "end_at": 1796847650,
+          "channel": "voice",
+          "languages": [
+            "fr"
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "revision": 2,
+      "opened": 1
+    }
+  },
+  {
+    "action": "diagnose-incidents",
+    "data": {
+      "stream": "operator-round"
+    },
+    "expect": {
+      "incident_count": 1
+    }
+  },
+  {
+    "action": "release-callback-list",
+    "data": {
+      "request_id": "original-plan",
+      "receipt": "dispatch-A",
+      "operator": "lin-team",
+      "option_id": "staff-17",
+      "released_at": 1796846470
+    },
+    "error": 409
+  },
+  {
+    "action": "rank-interpreter-callbacks",
+    "data": {
+      "request_id": "blocked-plan",
+      "stream": "operator-round",
+      "permission": "current-request",
+      "needed": [
+        "fr",
+        "ar"
+      ],
+      "channel": "voice",
+      "start_at": 1796847900,
+      "end_at": 1796849900,
+      "seconds": 600
+    },
+    "expect": {
+      "status": "invariant_hold",
+      "options": []
+    }
+  },
+  {
+    "action": "measure-interpretation-consent",
+    "data": {
+      "stream": "operator-round",
+      "inventory_version": 1,
+      "revision": 3,
+      "observed_at": 1796846460,
+      "measurements": [
+        {
+          "event": "permission-current-request",
+          "kind": "permission",
+          "permission": "current-request",
+          "status": "granted",
+          "start_at": 1796847400,
+          "end_at": 1796851900,
+          "languages": [
+            "ar",
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "permission-earlier-request",
+          "kind": "permission",
+          "permission": "earlier-request",
+          "status": "granted",
+          "start_at": 1796845400,
+          "end_at": 1796847600,
+          "languages": [
+            "fr"
+          ],
+          "channel": "voice"
+        },
+        {
+          "event": "booked-voice",
+          "kind": "callback",
+          "permission": "earlier-request",
+          "interpreter": "staff-17",
+          "start_at": 1796847000,
+          "end_at": 1796847600,
+          "channel": "voice",
+          "languages": [
+            "fr"
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "revision": 3,
+      "closed": 1
+    }
+  },
+  {
+    "action": "compare-invariant-residuals",
+    "data": {
+      "stream": "operator-round",
+      "before": 2,
+      "after": 3
+    },
+    "expect": {
+      "changed_rule_count": 1
+    }
+  },
+  {
+    "action": "rank-interpreter-callbacks",
+    "data": {
+      "request_id": "refreshed-plan",
+      "stream": "operator-round",
+      "permission": "current-request",
+      "needed": [
+        "fr",
+        "ar"
+      ],
+      "channel": "voice",
+      "start_at": 1796847900,
+      "end_at": 1796849900,
+      "seconds": 600
+    },
+    "expect": {
+      "status": "ready",
+      "revision": 3
+    }
+  },
+  {
+    "action": "release-callback-list",
+    "data": {
+      "request_id": "refreshed-plan",
+      "receipt": "dispatch-A",
+      "operator": "lin-team",
+      "option_id": "staff-17",
+      "released_at": 1796846470
+    },
+    "expect": {
+      "status": "released",
+      "revision": 3
+    }
+  },
+  {
+    "action": "inspect-release",
+    "data": {
+      "receipt": "dispatch-A"
+    },
+    "expect": {
+      "current_validity": "ready"
+    }
+  },
+  {
+    "action": "diagnose-incidents",
+    "data": {
+      "stream": "operator-round"
+    },
+    "expect": {
+      "incident_count": 0
+    }
+  }
+]

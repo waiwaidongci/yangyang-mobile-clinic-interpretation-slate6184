@@ -1,0 +1,104 @@
+@base = http://127.0.0.1:20008
+
+### 0. 动作发现：应能看到 coverage-permit-baseline / open-permit-shift / issue-usage-briefing
+GET {{base}}/v1/actions
+
+### 1. 批量录入六张整班有效的单语许可（法3、阿2、索1）
+POST {{base}}/v1/actions/ingest-permit-receipts
+Content-Type: application/json
+
+{
+  "receipts": [
+    {"number": "P-FR-01", "languages": ["fr"], "valid_from": 1796947200, "valid_until": 1797033600},
+    {"number": "P-FR-02", "languages": ["fr"], "valid_from": 1796947200, "valid_until": 1797033600},
+    {"number": "P-FR-03", "languages": ["fr"], "valid_from": 1796947200, "valid_until": 1797033600},
+    {"number": "P-AR-01", "languages": ["ar"], "valid_from": 1796947200, "valid_until": 1797033600},
+    {"number": "P-AR-02", "languages": ["ar"], "valid_from": 1796947200, "valid_until": 1797033600},
+    {"number": "P-SO-01", "languages": ["so"], "valid_from": 1796947200, "valid_until": 1797033600}
+  ]
+}
+
+### 2. 法语回单多送一份（同编号同内容）：底数仍为法语 3、总数 6
+POST {{base}}/v1/actions/record-permit-receipt
+Content-Type: application/json
+
+{"number": "P-FR-01", "languages": ["fr"], "valid_from": 1796947200, "valid_until": 1797033600}
+
+### 3. 登记员从语种覆盖入口核对院内底数
+POST {{base}}/v1/actions/coverage-permit-baseline
+Content-Type: application/json
+
+{"start_at": 1796947200, "end_at": 1797033600}
+
+### 4. （可选）同号相抵回单会返回 409 permit_batch_disputed 并给出争议编号
+POST {{base}}/v1/actions/record-permit-receipt
+Content-Type: application/json
+
+{"number": "P-FR-01", "languages": ["fr", "ar"], "valid_from": 1796947200, "valid_until": 1797033600}
+
+### 5. 裁定保留首份回单
+POST {{base}}/v1/actions/resolve-permit-dispute
+Content-Type: application/json
+
+{"number": "P-FR-01", "choice": "keep_first"}
+
+### 6. 开班：圈定这批许可，公开总数 6，保护索马里语组合
+POST {{base}}/v1/actions/open-permit-shift
+Content-Type: application/json
+
+{
+  "shift_id": "SHIFT-20261211",
+  "start_at": 1796947200,
+  "end_at": 1797033600,
+  "protected_combinations": ["so"],
+  "note": "巡诊队白班"
+}
+
+### 7. 合作站申请：阿语要确数（印务领用券），法语要尽量紧的上下限（备料余量）
+###    Idempotency-Key 保证断线重试不重复开报
+POST {{base}}/v1/actions/issue-usage-briefing
+Content-Type: application/json
+Idempotency-Key: briefing-SHIFT-20261211-station-A-001
+
+{
+  "shift_id": "SHIFT-20261211",
+  "application_id": "STATION-A-001",
+  "station": "桥西合作站",
+  "items": [
+    {"id": "arabic-vouchers", "priority": 1, "select": {"combination": "ar"}},
+    {"id": "french-stock", "priority": 2, "select": {"language": "fr"}}
+  ]
+}
+
+### 8. 凭返回的 report_id 回读当时班次、问过的组合与纸上范围
+POST {{base}}/v1/actions/inspect-usage-briefing
+Content-Type: application/json
+
+{"report_id": "BR-REPLACE-WITH-RETURNED-ID"}
+
+### 9. 合作站第二次来问（可重叠语别）；同一班全部简报联合核对
+POST {{base}}/v1/actions/issue-usage-briefing
+Content-Type: application/json
+
+{
+  "shift_id": "SHIFT-20261211",
+  "application_id": "STATION-B-002",
+  "station": "桥东合作站",
+  "items": [
+    {"id": "fr-group", "select": {"language": "fr"}},
+    {"id": "ar-group", "select": {"language": "ar"}},
+    {"id": "fr-ar-buckets", "select": {"combinations": ["fr", "ar"]}}
+  ]
+}
+
+### 10. 把本班已经发出的数字全摊在一起核对
+POST {{base}}/v1/actions/reconcile-usage-briefings
+Content-Type: application/json
+
+{"shift_id": "SHIFT-20261211"}
+
+### 11. 列出本班全部报号
+POST {{base}}/v1/actions/list-usage-briefings
+Content-Type: application/json
+
+{"shift_id": "SHIFT-20261211"}

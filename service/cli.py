@@ -10,6 +10,7 @@ from .domain import workflow
 from .errors import ServiceError
 from .http_api import serve
 from . import maintenance
+from . import permit_demo
 from .scenario import load_steps, play
 
 
@@ -27,6 +28,7 @@ def parser_for(actions):
     demo = sub.add_parser("demo", help="Run and verify the provided operational scenario")
     demo.add_argument("--scenario", type=Path, default=Path("fixtures/demo.json"))
     demo.add_argument("--run-id", help="Reuse this value for idempotent retries")
+    sub.add_parser("permit-demo", help="Walk through the permit baseline and briefing story")
     maintenance.register(sub)
     reserved = {"serve", "actions", "audit", "demo", "call", "snapshot", "inspect-snapshot"}
     for name in ("call", *sorted(actions)):
@@ -73,6 +75,8 @@ def main(argv=None):
                     result = {"events": app.recent_actions(args.limit)}
                 case "demo":
                     result = play(app, load_steps(args.scenario), args.run_id)
+                case "permit-demo":
+                    result = permit_demo.run(args.db)
                 case _:
                     action = args.action if args.command == "call" else args.command
                     body, replayed = app.dispatch(action, input_data(args), args.request_id)

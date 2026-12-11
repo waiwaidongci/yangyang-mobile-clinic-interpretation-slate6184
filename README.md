@@ -12,6 +12,7 @@ python3 -m service --db state/demo.sqlite3 demo
 python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 snapshot state/demo-backup.sqlite3
 python3 -m service inspect-snapshot state/demo-backup.sqlite3
+python3 -m service --db state/permit.sqlite3 permit-demo
 python3 -m service --db state/live.sqlite3 serve
 ```
 
@@ -41,17 +42,20 @@ service/             业务服务包
   maintenance.py   SQLite 快照与摘要校验命令
   snapshot.py      复制已提交状态并原子发布备份文件
   snapshot_report.py  备份完整性、摘要与表行数
+  permit_demo.py      许可底数与用量简报六张许可叙事自检
   domain/           持久化业务状态、约束和计算
     callback_cover.py  Rank interpreter callbacks using only synthetic consent and language-coverage metadata.
+    permits.py        许可回单去重/争议、语种覆盖底数、班次快照与紧区间用量简报求解
+    permit_briefing.py / briefing.py  permits 公开 API 的兼容导入别名
     diagnostics.py     Turn derived invariant violations into replayable opening and closure events.
     dispatches.py      Create recommendations against a precise evidence revision and release only current clean plans.
     inventory.py       Compile source rows into immutable releases and activate them conditionally.
     observations.py    Ingest ordered, immutable snapshots of measurements made during one operation.
     workflow.py        Connect measured operation evidence to incident reports and live decisions.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含 test_permit_briefing.py）
 fixtures/            演示步骤及可复用业务示例输入
-docs/                API、运维与业务操作步骤
-examples/            可执行的 HTTP 请求样例
+docs/                API、运维、业务操作步骤与 PERMIT_BRIEFING.md 许可简报契约
+examples/            可执行的 HTTP 请求样例（含 permit-briefing.http）
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
 requirements.txt     依赖清单
@@ -62,5 +66,6 @@ Makefile             test、demo 和 run 快捷命令
 ## 操作资料
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
+- [许可底数与用量简报契约](docs/PERMIT_BRIEFING.md)与[许可简报 HTTP 示例](examples/permit-briefing.http)
 - [端到端演示](docs/SCENARIO.md)
 - [备份与恢复](docs/OPERATIONS.md)

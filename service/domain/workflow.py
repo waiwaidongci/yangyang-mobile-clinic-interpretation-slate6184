@@ -1,6 +1,7 @@
 """Connect measured operation evidence to incident reports and live decisions."""
 from . import diagnostics, dispatches, inventory, observations
 from . import callback_cover as rules
+from . import permits
 
 
 def configure(db):
@@ -8,6 +9,7 @@ def configure(db):
     observations.configure(db)
     diagnostics.configure(db)
     dispatches.configure(db)
+    permits.configure(db)
 
 
 def stage(db, data):
@@ -42,6 +44,7 @@ ACTIONS = {
     "inspect-release": dispatches.receipt_detail,
     "list-releases": dispatches.release_history,
     **getattr(rules, "ACTIONS", {}),
+    **permits.ACTIONS,
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = set(permits.REPLAY_ACTIONS)
